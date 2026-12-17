@@ -105,11 +105,11 @@ export function wrapText(c: Ctx, text: string, maxW: number) {
   return lines;
 }
 
-export function starPath(c: Ctx, x: number, y: number, r: number) {
+export function starPath(c: Ctx, x: number, y: number, r: number, innerRatio = 0.45) {
   c.beginPath();
   for (let i = 0; i < 10; i++) {
     const angle = -Math.PI / 2 + (i * Math.PI) / 5;
-    const radius = i % 2 ? r * 0.45 : r;
+    const radius = i % 2 ? r * innerRatio : r;
     c.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
   }
   c.closePath();
