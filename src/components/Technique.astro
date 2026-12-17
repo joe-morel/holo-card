@@ -1,0 +1,129 @@
+---
+const steps = [
+  {
+    title: 'Red de difracción',
+    text: 'El foil real tiene surcos de una micra. En cada píxel el shader resuelve la ecuación de la red, λ = d·((v+l)·g)/m, y convierte esa longitud de onda a color con las curvas CIE 1931. El arcoíris sale de esa cuenta, no de un degradé.',
+  },
+  {
+    title: 'Tres capas',
+    text: 'El fondo, el retrato y el jugador van en capas separadas por una máscara. Cada capa se desplaza a distinta profundidad y recibe su propia cantidad de foil: el fondo brilla entero, el jugador casi nada.',
+  },
+  {
+    title: 'Tres acabados',
+    text: 'Cada acabado cambia la dirección de los surcos: ondas suaves en Prisma, discos que destellan por separado en Galaxia y esquirlas doradas como hielo quebrado en Hielo oro.',
+  },
+  {
+    title: 'Escamas',
+    text: 'Cada escama tiene su propia inclinación y su propia red. Solo se enciende cuando apunta a la luz, con el color que le toca a ese ángulo.',
+  },
+  {
+    title: 'Lámparas',
+    text: 'Una lámpara alargada sigue al cursor y otra de relleno la acompaña. Un estudio procedural se refleja en el oro del marco y en el laminado brillante.',
+  },
+  {
+    title: 'Borde del jugador',
+    text: 'El contorno recortado recibe un filo iridiscente y proyecta sombra sobre el fondo, así parece flotar sobre la carta.',
+  },
+];
+---
+
+<section class="technique" aria-labelledby="technique-title">
+  <div class="wrap layout">
+    <header>
+      <p class="eyebrow">Técnica</p>
+      <h2 id="technique-title">Cómo brilla</h2>
+      <p class="lead">
+        Un solo shader GLSL de Three.js, sin librerías de efectos. Usa física de difracción en vez de degradés, una
+        máscara de foil por capa y lámparas con tamaño. Para correr en celulares limita el pixel ratio a 2 y deja de
+        renderizar cuando la carta sale de pantalla.
+      </p>
+    </header>
+    <ol class="steps">
+      {
+        steps.map(({ title, text }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .technique {
+    padding: 72px 0 96px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  header {
+    position: sticky;
+    top: 32px;
+  }
+
+  .lead {
+    margin: 14px 0 0;
+  }
+
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 1fr);
+    column-gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    counter-increment: step;
+  }
+
+  li::before {
+    content: counter(step, decimal-leading-zero);
+    grid-row: 1 / span 2;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.9;
+  }
+
+  h3 {
+    grid-column: 2;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  li p {
+    grid-column: 2;
+    margin: 6px 0 0;
+    color: var(--mut);
+  }
+
+  @media (max-width: 860px) {
+    .technique {
+      padding: 52px 0 72px;
+    }
+
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    header {
+      position: static;
+    }
+  }
+</style>

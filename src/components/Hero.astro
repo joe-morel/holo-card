@@ -1,0 +1,371 @@
+---
+import { DEFAULT_CARD } from '../data/default-card';
+import { FINISHES, type Finish } from '../holo-card';
+import Button from './Button.astro';
+
+const labels: Record<Finish, string> = { prism: 'Prisma', galaxy: 'Galaxia', 'ice-gold': 'Hielo oro' };
+const finishes = FINISHES.map((value) => ({ value, label: labels[value] }));
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="chip">Edición holográfica · 001/100</p>
+      <h1 id="hero-title">
+        <span data-bind="name">{DEFAULT_CARD.name}</span>
+        <span class="subtitle">N°<span data-bind="num">{DEFAULT_CARD.num}</span> · Primera Adulta</span>
+      </h1>
+    </div>
+
+    <div class="stage-col">
+      <div class="slot">
+        <div class="viewport" data-viewport>
+          <div class="stage" data-stage tabindex="0" role="group" aria-label="Carta holográfica 3D" aria-describedby="stage-help">
+            <p class="loading" role="status" data-loading>Preparando la carta…</p>
+          </div>
+          <Button class="exit" data-exit-card-mode>Salir</Button>
+          <p class="card-mode-hint" role="status" data-card-mode-hint data-done></p>
+        </div>
+      </div>
+      <div class="ground-shadow" aria-hidden="true"></div>
+      <p class="hint" data-hint>Arrastra para girar · toca para voltear</p>
+      <p class="sr-only" id="stage-help">Con el teclado, las flechas izquierda y derecha giran la carta y Enter la voltea.</p>
+    </div>
+
+    <div class="controls">
+      <fieldset class="finish">
+        <legend class="sr-only">Acabado holográfico</legend>
+        {
+          finishes.map(({ value, label }, index) => (
+            <label>
+              <input type="radio" name="finish" value={value} checked={index === 0} />
+              <i class={`swatch ${value}`} aria-hidden="true" />
+              <span>{label}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <div class="actions">
+        <Button variant="primary" data-flip>Voltear carta</Button>
+        <Button data-enter-card-mode>Modo carta</Button>
+        <Button data-open-editor>Personalizar</Button>
+      </div>
+      <p class="lead">
+        Una carta coleccionable en 3D. Inclínala con el mouse, con el dedo o moviendo el celular. El foil descompone la
+        luz como el de una carta real y el jugador recortado se separa del fondo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 72px 0 40px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'copy stage' 'controls stage';
+    column-gap: 48px;
+    align-items: center;
+  }
+
+  .copy {
+    grid-area: copy;
+    align-self: end;
+  }
+
+  .stage-col {
+    grid-area: stage;
+  }
+
+  .controls {
+    grid-area: controls;
+    align-self: start;
+  }
+
+  .chip {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: linear-gradient(100deg, #3ee8f2, #5b8cff 30%, #c77dff 60%, #ff7ac6 80%, #3ee8f2);
+    color: #1d1b33;
+    font-size: 15px;
+    font-weight: 700;
+    transform: rotate(-3deg);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.75), 0 8px 20px rgba(124, 92, 240, 0.25);
+  }
+
+  h1 {
+    font-size: clamp(44px, 7vw, 76px);
+    font-weight: 700;
+  }
+
+  .subtitle {
+    display: block;
+    margin-top: 0.12em;
+    color: var(--accent);
+    font-size: 0.62em;
+  }
+
+  /* The slot keeps the hero's height while the viewport goes full screen. */
+  .slot {
+    position: relative;
+    height: min(78svh, 700px);
+  }
+
+  .viewport {
+    position: absolute;
+    inset: 0;
+  }
+
+  .viewport[data-card-mode] {
+    position: fixed;
+    height: 100dvh;
+    z-index: var(--z-card-mode);
+    background: #0b0b10;
+    animation: card-mode-in 180ms var(--ease-out);
+  }
+
+  @keyframes card-mode-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .stage {
+    position: relative;
+    height: 100%;
+    border-radius: 24px;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .viewport[data-card-mode] .stage {
+    border-radius: 0;
+    touch-action: none;
+  }
+
+  .viewport[data-card-mode] :focus-visible {
+    outline-color: #ececf3;
+  }
+
+  .viewport .exit {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  .viewport:not([data-card-mode]) :is(.exit, .card-mode-hint) {
+    display: none;
+  }
+
+  .card-mode-hint {
+    position: absolute;
+    right: 0;
+    bottom: 28px;
+    left: 0;
+    margin: 0;
+    padding: 0 24px;
+    color: rgba(236, 236, 243, 0.7);
+    font-size: 14px;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
+    transition: opacity 600ms;
+  }
+
+  .card-mode-hint[data-done] {
+    opacity: 0;
+  }
+
+  .stage:active {
+    cursor: grabbing;
+  }
+
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0 24px;
+    color: var(--mut);
+    text-align: center;
+    transition: opacity 400ms;
+  }
+
+  .loading[data-done] {
+    opacity: 0;
+  }
+
+  .ground-shadow {
+    width: 46%;
+    height: 22px;
+    margin: -18px auto 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(10, 10, 30, 0.28), transparent);
+    filter: blur(4px);
+  }
+
+  :global(:root[data-theme='dark']) .ground-shadow {
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+  }
+
+  .hint {
+    margin: 10px 0 0;
+    color: var(--mut);
+    font-size: 14px;
+    text-align: center;
+    transition: opacity 600ms;
+  }
+
+  .hint[data-done] {
+    opacity: 0;
+  }
+
+  .finish {
+    display: inline-flex;
+    gap: 4px;
+    max-width: 100%;
+    margin: 26px 0 18px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+
+  .finish label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--mut);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .finish label:has(input:checked) {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .finish label:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .finish input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .swatch {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+  }
+
+  .prism {
+    background: conic-gradient(#ff5f6d, #ffc371, #7cff6b, #3ee8f2, #5b8cff, #c77dff, #ff5f6d);
+  }
+
+  .galaxy {
+    background: radial-gradient(circle at 35% 35%, #fff 0 8%, #8a5cff 30%, #13123a 75%);
+  }
+
+  .ice-gold {
+    background: linear-gradient(135deg, #7a4c0c, #f7d774, #b8862b, #fff3c2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .lead {
+    margin: 0;
+  }
+
+  .hero[data-unsupported] :is(.finish, .actions, .hint) {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      min-height: 0;
+      padding-top: 70px;
+    }
+
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'copy' 'stage' 'controls';
+      text-align: center;
+    }
+
+    .copy {
+      align-self: auto;
+    }
+
+    h1 {
+      font-size: clamp(40px, 11vw, 60px);
+    }
+
+    .slot {
+      height: min(64svh, 560px);
+    }
+
+    .finish {
+      margin: 18px auto 16px;
+    }
+
+    .actions {
+      justify-content: center;
+    }
+
+    .actions :global(.btn) {
+      flex: 1 1 150px;
+    }
+
+    .lead {
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .finish label {
+      padding: 0 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loading,
+    .hint,
+    .card-mode-hint {
+      transition: none;
+    }
+  }
+</style>
