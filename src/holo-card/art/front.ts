@@ -1,4 +1,5 @@
 import type { CardData } from '../types';
+import { drawChileFlag } from './flag';
 import {
   ART,
   FONT_DISPLAY,
@@ -31,6 +32,8 @@ const NAME_PLATE_FILL = ['rgba(16,36,82,.9)', 'rgba(4,10,28,.93)'] as const;
 const INFO_PANEL_FILL = ['rgba(10,24,58,.88)', 'rgba(3,8,22,.94)'] as const;
 const MEDAL = { radius: 40, offsetFromRight: 58 };
 const MAX_STARS = 12;
+const FLAG_WIDTH = 44;
+const FLAG_GAP = 14;
 const MAX_TEXT_LINES = 4;
 
 export function drawFront(c: Ctx, pass: Pass, data: CardData) {
@@ -202,9 +205,10 @@ function drawStats(c: Ctx, pass: Pass, data: CardData, innerX: number, innerW: n
   const defEnd = stat('DEF', data.def, innerX + innerW);
   stat('ATQ', data.atk, defEnd);
 
+  drawChileFlag(c, pass, innerX, baseline, FLAG_WIDTH);
   c.fillStyle = ink('#8fa3cf', MASK.bodyText);
   setLetterSpacing(c, 1.5);
-  drawLine(c, `SBT-0${data.num.padStart(2, '0')} · 001/100`, innerX, baseline, 250, {
+  drawLine(c, `SBT-0${data.num.padStart(2, '0')} · 001/100`, innerX + FLAG_WIDTH + FLAG_GAP, baseline, 250, {
     weight: 600,
     family: FONT_TEXT,
     size: 20,
