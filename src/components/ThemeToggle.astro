@@ -1,6 +1,12 @@
-<button class="theme" type="button" aria-label="Modo oscuro" aria-pressed="false" data-theme-toggle>
-  <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
-  <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<button
+  class="fixed top-3.5 right-3.5 z-10 grid size-[46px] cursor-pointer place-items-center rounded-[14px] border border-line bg-card text-ink shadow-soft [-webkit-tap-highlight-color:transparent] active:translate-y-px"
+  type="button"
+  aria-label="Modo oscuro"
+  aria-pressed="false"
+  data-theme-toggle
+>
+  <svg class="block dark:hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
+  <svg class="hidden dark:block" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
 </button>
 
 <script>
@@ -21,36 +27,3 @@
     sync();
   });
 </script>
-
-<style>
-  .theme {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: var(--z-fixed);
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card);
-    color: var(--ink);
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .theme:active {
-    transform: translateY(1px);
-  }
-
-  .sun,
-  :global(:root[data-theme='dark']) .moon {
-    display: none;
-  }
-
-  :global(:root[data-theme='dark']) .sun {
-    display: block;
-  }
-</style>

@@ -5,60 +5,25 @@ interface Props extends HTMLAttributes<'button'> {
   variant?: 'primary' | 'secondary';
 }
 
+// Colors and shadows live in the variants so that no two utilities fight over the same property.
+const variants = {
+  secondary:
+    'border-line bg-card text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_2px_0_var(--line),0_6px_14px_rgb(20_20_40/0.06)] dark:bg-transparent',
+  primary:
+    'border-[#2a2a30] bg-linear-to-b/srgb from-[#4a4a53] to-[#34343b] text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_2px_0_#1b1b1f,0_8px_18px_rgb(0_0_0/0.18)] dark:border-[#cfcfdb] dark:from-[#f4f4f8] dark:to-[#dcdce6] dark:text-[#15151c] dark:shadow-[inset_0_1px_0_#fff,0_2px_0_#8d8d9c,0_8px_18px_rgb(0_0_0/0.3)]',
+};
+
 const { variant = 'secondary', type = 'button', class: className, ...rest } = Astro.props;
 ---
 
-<button type={type} class:list={['btn', variant, className]} {...rest}><slot /></button>
-
-<style>
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 0 18px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--card);
-    color: var(--ink);
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 var(--line), 0 6px 14px rgba(20, 20, 40, 0.06);
-    transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .btn:active {
-    transform: translateY(2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0 0 var(--line);
-  }
-
-  .primary {
-    background: linear-gradient(#4a4a53, #34343b);
-    border-color: #2a2a30;
-    color: #fff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 0 #1b1b1f, 0 8px 18px rgba(0, 0, 0, 0.18);
-  }
-
-  :global(:root[data-theme='dark']) .btn {
-    background: transparent;
-  }
-
-  :global(:root[data-theme='dark']) .primary {
-    background: linear-gradient(#f4f4f8, #dcdce6);
-    border-color: #cfcfdb;
-    color: #15151c;
-    box-shadow: inset 0 1px 0 #fff, 0 2px 0 #8d8d9c, 0 8px 18px rgba(0, 0, 0, 0.3);
-  }
-
-  :global(:root[data-theme='dark']) .btn:active {
-    box-shadow: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .btn {
-      transition: none;
-    }
-  }
-</style>
+<button
+  type={type}
+  class:list={[
+    'inline-flex min-h-[46px] cursor-pointer items-center justify-center gap-2 rounded-xl border px-[18px] font-bold [-webkit-tap-highlight-color:transparent]',
+    'transition-[transform,box-shadow] duration-120 ease-out motion-reduce:transition-none',
+    'active:translate-y-0.5 active:shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_0_0_var(--line)] dark:active:shadow-none',
+    variants[variant],
+    className,
+  ]}
+  {...rest}><slot /></button
+>

@@ -4,368 +4,86 @@ import { FINISHES, type Finish } from '../holo-card';
 import Button from './Button.astro';
 
 const labels: Record<Finish, string> = { prism: 'Prisma', galaxy: 'Galaxia', 'ice-gold': 'Hielo oro' };
-const finishes = FINISHES.map((value) => ({ value, label: labels[value] }));
+const swatches: Record<Finish, string> = {
+  prism: 'bg-[conic-gradient(#ff5f6d,#ffc371,#7cff6b,#3ee8f2,#5b8cff,#c77dff,#ff5f6d)]',
+  galaxy: 'bg-[radial-gradient(circle_at_35%_35%,#fff_0_8%,#8a5cff_30%,#13123a_75%)]',
+  'ice-gold': 'bg-[linear-gradient(135deg,#7a4c0c,#f7d774,#b8862b,#fff3c2)]',
+};
+const finishes = FINISHES.map((value) => ({ value, label: labels[value], swatch: swatches[value] }));
 ---
 
-<section class="hero" aria-labelledby="hero-title" data-hero>
-  <div class="wrap grid">
-    <div class="copy">
-      <p class="chip">Edición holográfica · 001/100</p>
-      <h1 id="hero-title">
+<section
+  class="group/hero flex min-h-svh items-center pt-[72px] pb-10 max-[860px]:min-h-0 max-[860px]:pt-[70px]"
+  aria-labelledby="hero-title"
+  data-hero
+>
+  <div
+    class="wrap grid grid-cols-2 items-center gap-x-12 [grid-template-areas:'copy_stage'_'controls_stage'] max-[860px]:grid-cols-[minmax(0,1fr)] max-[860px]:text-center max-[860px]:[grid-template-areas:'copy'_'stage'_'controls']"
+  >
+    <div class="self-end [grid-area:copy] max-[860px]:self-auto">
+      <p class="mb-[18px] inline-block -rotate-3 rounded-full bg-[linear-gradient(100deg,#3ee8f2,#5b8cff_30%,#c77dff_60%,#ff7ac6_80%,#3ee8f2)] px-[18px] py-[9px] text-[15px] font-bold text-[#1d1b33] shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_0_0_3px_rgb(255_255_255/0.75),0_8px_20px_rgb(124_92_240/0.25)]">
+        Edición holográfica · 001/100
+      </p>
+      <h1 id="hero-title" class="text-[clamp(44px,7vw,76px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance max-[860px]:text-[clamp(40px,11vw,60px)]">
         <span data-bind="name">{DEFAULT_CARD.name}</span>
-        <span class="subtitle">N°<span data-bind="num">{DEFAULT_CARD.num}</span> · Primera Adulta</span>
+        <span class="mt-[0.12em] block text-[0.62em] text-accent">N°<span data-bind="num">{DEFAULT_CARD.num}</span> · Primera Adulta</span>
       </h1>
     </div>
 
-    <div class="stage-col">
-      <div class="slot">
-        <div class="viewport" data-viewport>
-          <div class="stage" data-stage tabindex="0" role="group" aria-label="Carta holográfica 3D" aria-describedby="stage-help">
-            <p class="loading" role="status" data-loading>Preparando la carta…</p>
+    <div class="[grid-area:stage]">
+      <div class="relative h-[min(78svh,700px)] max-[860px]:h-[min(64svh,560px)]">
+        <!-- The slot above keeps the hero's height while the viewport goes full screen in card mode. -->
+        <div
+          class="group/viewport absolute inset-0 data-[card-mode]:fixed data-[card-mode]:z-50 data-[card-mode]:h-dvh data-[card-mode]:animate-card-mode-in data-[card-mode]:bg-[#0b0b10]"
+          data-viewport
+        >
+          <div
+            class="relative h-full cursor-grab touch-pan-y rounded-3xl active:cursor-grabbing group-data-[card-mode]/viewport:touch-none group-data-[card-mode]/viewport:rounded-none group-data-[card-mode]/viewport:focus-visible:outline-[#ececf3] [&_canvas]:block [&_canvas]:size-full"
+            data-stage
+            tabindex="0"
+            role="group"
+            aria-label="Carta holográfica 3D"
+            aria-describedby="stage-help"
+          >
+            <p class="absolute inset-0 m-0 grid place-items-center px-6 text-center text-mut transition-opacity duration-400 data-[done]:opacity-0 motion-reduce:transition-none" role="status" data-loading>
+              Preparando la carta…
+            </p>
           </div>
-          <Button class="exit" data-exit-card-mode>Salir</Button>
-          <p class="card-mode-hint" role="status" data-card-mode-hint data-done></p>
+          <div class="absolute top-3.5 right-3.5 hidden group-data-[card-mode]/viewport:flex">
+            <Button class="group-data-[card-mode]/viewport:focus-visible:outline-[#ececf3]" data-exit-card-mode>Salir</Button>
+          </div>
+          <p class="pointer-events-none absolute inset-x-0 bottom-7 m-0 hidden px-6 text-center text-sm text-balance text-[rgb(236_236_243/0.7)] transition-opacity duration-600 group-data-[card-mode]/viewport:block data-[done]:opacity-0 motion-reduce:transition-none" role="status" data-card-mode-hint data-done></p>
         </div>
       </div>
-      <div class="ground-shadow" aria-hidden="true"></div>
-      <p class="hint" data-hint>Arrastra para girar · toca para voltear</p>
+      <div class="mx-auto -mt-[18px] h-[22px] w-[46%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(10_10_30/0.28),transparent)] blur-[4px] dark:bg-[radial-gradient(closest-side,rgb(0_0_0/0.6),transparent)]" aria-hidden="true"></div>
+      <p class="mt-2.5 text-center text-sm text-mut transition-opacity duration-600 group-data-[unsupported]/hero:hidden data-[done]:opacity-0 motion-reduce:transition-none" data-hint>
+        Arrastra para girar · toca para voltear
+      </p>
       <p class="sr-only" id="stage-help">Con el teclado, las flechas izquierda y derecha giran la carta y Enter la voltea.</p>
     </div>
 
-    <div class="controls">
-      <fieldset class="finish">
+    <div class="self-start [grid-area:controls]">
+      <fieldset class="mt-[26px] mb-[18px] inline-flex max-w-full gap-1 rounded-[14px] border border-line bg-card p-1 shadow-soft group-data-[unsupported]/hero:hidden max-[860px]:mx-auto max-[860px]:mt-[18px] max-[860px]:mb-4">
         <legend class="sr-only">Acabado holográfico</legend>
         {
-          finishes.map(({ value, label }, index) => (
-            <label>
-              <input type="radio" name="finish" value={value} checked={index === 0} />
-              <i class={`swatch ${value}`} aria-hidden="true" />
+          finishes.map(({ value, label, swatch }, index) => (
+            <label class="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[10px] px-3.5 text-[15px] font-semibold text-mut has-[:checked]:bg-ink has-[:checked]:text-bg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink max-[380px]:px-2.5">
+              <input class="absolute inset-0 m-0 cursor-pointer opacity-0" type="radio" name="finish" value={value} checked={index === 0} />
+              <i class:list={['size-4 flex-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.15)]', swatch]} aria-hidden="true" />
               <span>{label}</span>
             </label>
           ))
         }
       </fieldset>
-      <div class="actions">
+      <div class="mb-[18px] flex flex-wrap gap-3 group-data-[unsupported]/hero:hidden max-[860px]:justify-center max-[860px]:*:flex-[1_1_150px]">
         <Button variant="primary" data-flip>Voltear carta</Button>
         <Button data-enter-card-mode>Modo carta</Button>
         <Button data-open-editor>Personalizar</Button>
       </div>
-      <p class="lead">
+      <p class="lead m-0 max-[860px]:mx-auto">
         Una carta coleccionable en 3D. Inclínala con el mouse, con el dedo o moviendo el celular. El foil descompone la
         luz como el de una carta real y el jugador recortado se separa del fondo.
       </p>
     </div>
   </div>
 </section>
-
-<style>
-  .hero {
-    display: flex;
-    align-items: center;
-    min-height: 100svh;
-    padding: 72px 0 40px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: 'copy stage' 'controls stage';
-    column-gap: 48px;
-    align-items: center;
-  }
-
-  .copy {
-    grid-area: copy;
-    align-self: end;
-  }
-
-  .stage-col {
-    grid-area: stage;
-  }
-
-  .controls {
-    grid-area: controls;
-    align-self: start;
-  }
-
-  .chip {
-    display: inline-block;
-    margin: 0 0 18px;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: linear-gradient(100deg, #3ee8f2, #5b8cff 30%, #c77dff 60%, #ff7ac6 80%, #3ee8f2);
-    color: #1d1b33;
-    font-size: 15px;
-    font-weight: 700;
-    transform: rotate(-3deg);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.75), 0 8px 20px rgba(124, 92, 240, 0.25);
-  }
-
-  h1 {
-    font-size: clamp(44px, 7vw, 76px);
-    font-weight: 700;
-  }
-
-  .subtitle {
-    display: block;
-    margin-top: 0.12em;
-    color: var(--accent);
-    font-size: 0.62em;
-  }
-
-  /* The slot keeps the hero's height while the viewport goes full screen. */
-  .slot {
-    position: relative;
-    height: min(78svh, 700px);
-  }
-
-  .viewport {
-    position: absolute;
-    inset: 0;
-  }
-
-  .viewport[data-card-mode] {
-    position: fixed;
-    height: 100dvh;
-    z-index: var(--z-card-mode);
-    background: #0b0b10;
-    animation: card-mode-in 180ms var(--ease-out);
-  }
-
-  @keyframes card-mode-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  .stage {
-    position: relative;
-    height: 100%;
-    border-radius: 24px;
-    cursor: grab;
-    touch-action: pan-y;
-  }
-
-  .viewport[data-card-mode] .stage {
-    border-radius: 0;
-    touch-action: none;
-  }
-
-  .viewport[data-card-mode] :focus-visible {
-    outline-color: #ececf3;
-  }
-
-  .viewport .exit {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-  }
-
-  .viewport:not([data-card-mode]) :is(.exit, .card-mode-hint) {
-    display: none;
-  }
-
-  .card-mode-hint {
-    position: absolute;
-    right: 0;
-    bottom: 28px;
-    left: 0;
-    margin: 0;
-    padding: 0 24px;
-    color: rgba(236, 236, 243, 0.7);
-    font-size: 14px;
-    text-align: center;
-    text-wrap: balance;
-    pointer-events: none;
-    transition: opacity 600ms;
-  }
-
-  .card-mode-hint[data-done] {
-    opacity: 0;
-  }
-
-  .stage:active {
-    cursor: grabbing;
-  }
-
-  .stage :global(canvas) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .loading {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    margin: 0;
-    padding: 0 24px;
-    color: var(--mut);
-    text-align: center;
-    transition: opacity 400ms;
-  }
-
-  .loading[data-done] {
-    opacity: 0;
-  }
-
-  .ground-shadow {
-    width: 46%;
-    height: 22px;
-    margin: -18px auto 0;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(10, 10, 30, 0.28), transparent);
-    filter: blur(4px);
-  }
-
-  :global(:root[data-theme='dark']) .ground-shadow {
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
-  }
-
-  .hint {
-    margin: 10px 0 0;
-    color: var(--mut);
-    font-size: 14px;
-    text-align: center;
-    transition: opacity 600ms;
-  }
-
-  .hint[data-done] {
-    opacity: 0;
-  }
-
-  .finish {
-    display: inline-flex;
-    gap: 4px;
-    max-width: 100%;
-    margin: 26px 0 18px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--card);
-    box-shadow: var(--shadow);
-  }
-
-  .finish label {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 10px;
-    color: var(--mut);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .finish label:has(input:checked) {
-    background: var(--ink);
-    color: var(--bg);
-  }
-
-  .finish label:has(input:focus-visible) {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .finish input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  .swatch {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
-  }
-
-  .prism {
-    background: conic-gradient(#ff5f6d, #ffc371, #7cff6b, #3ee8f2, #5b8cff, #c77dff, #ff5f6d);
-  }
-
-  .galaxy {
-    background: radial-gradient(circle at 35% 35%, #fff 0 8%, #8a5cff 30%, #13123a 75%);
-  }
-
-  .ice-gold {
-    background: linear-gradient(135deg, #7a4c0c, #f7d774, #b8862b, #fff3c2);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .lead {
-    margin: 0;
-  }
-
-  .hero[data-unsupported] :is(.finish, .actions, .hint) {
-    display: none;
-  }
-
-  @media (max-width: 860px) {
-    .hero {
-      min-height: 0;
-      padding-top: 70px;
-    }
-
-    .grid {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'copy' 'stage' 'controls';
-      text-align: center;
-    }
-
-    .copy {
-      align-self: auto;
-    }
-
-    h1 {
-      font-size: clamp(40px, 11vw, 60px);
-    }
-
-    .slot {
-      height: min(64svh, 560px);
-    }
-
-    .finish {
-      margin: 18px auto 16px;
-    }
-
-    .actions {
-      justify-content: center;
-    }
-
-    .actions :global(.btn) {
-      flex: 1 1 150px;
-    }
-
-    .lead {
-      margin-inline: auto;
-    }
-  }
-
-  @media (max-width: 380px) {
-    .finish label {
-      padding: 0 10px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .loading,
-    .hint,
-    .card-mode-hint {
-      transition: none;
-    }
-  }
-</style>

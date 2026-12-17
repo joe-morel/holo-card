@@ -10,17 +10,17 @@ This repo exists to show one thing: the [`holo-card`](src/holo-card) module. The
 
 ## Quick start
 
-Requires Node 22.23.4 or newer.
+Requires Node 22.23.4 or newer and [pnpm](https://pnpm.io) 11.
 
 ```bash
-npm install
-npm run dev       # http://localhost:4321
-npm run build     # static site in dist/
-npm run preview   # serve dist/
-npm run check     # type-check .ts and .astro files
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # static site in dist/
+pnpm preview   # serve dist/
+pnpm check     # type-check .ts and .astro files
 ```
 
-The output is a static site. Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). The demo runs on Vercel. If you host it elsewhere, change `site` in [astro.config.mjs](astro.config.mjs) to your public URL, and also set `base` when the site lives under a path, as on GitHub Pages.
+The output is a static site. Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). The demo runs on Vercel. If you host it elsewhere, change `site` in [astro.config.ts](astro.config.ts) to your public URL, and also set `base` when the site lives under a path, as on GitHub Pages.
 
 The share image for link previews is [public/og.jpg](public/og.jpg), 1200 × 630. Its `og:image` tags are built from `site`, because they need an absolute URL.
 
