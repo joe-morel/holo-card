@@ -1,16 +1,25 @@
 ---
+import Base from '../layouts/Base.astro';
+import Editor from '../components/Editor.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Technique from '../components/Technique.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Sebastián Tapia · Carta holográfica 3D"
+  description="Carta coleccionable holográfica en 3D de Sebastián Tapia, N°10 de Primera Adulta. Gírala, voltéala y personalízala."
+>
+  <ThemeToggle />
+  <main>
+    <Hero />
+    <Technique />
+  </main>
+  <Footer />
+  <Editor />
+</Base>
+
+<script>
+  import '../scripts/main';
+</script>

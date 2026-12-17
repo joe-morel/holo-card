@@ -1,5 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  vite: {
+    // three.js weighs about 700 kB minified. It ships in its own chunk, loaded on demand.
+    build: { chunkSizeWarningLimit: 900 },
+  },
+});

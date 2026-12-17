@@ -1,0 +1,56 @@
+<button class="theme" type="button" aria-label="Modo oscuro" aria-pressed="false" data-theme-toggle>
+  <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
+  <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+
+<script>
+  import { query } from '../scripts/dom';
+
+  const root = document.documentElement;
+  const button = query<HTMLButtonElement>('[data-theme-toggle]');
+  const sync = () => button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+
+  sync();
+  button.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    // Same key that the script in Base.astro reads before first paint.
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    sync();
+  });
+</script>
+
+<style>
+  .theme {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: var(--z-fixed);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .theme:active {
+    transform: translateY(1px);
+  }
+
+  .sun,
+  :global(:root[data-theme='dark']) .moon {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .sun {
+    display: block;
+  }
+</style>

@@ -1,7 +1,9 @@
 {
   "name": "holo-card",
+  "version": "1.0.0",
+  "description": "Carta coleccionable holográfica en 3D con Astro y Three.js",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
   "engines": {
     "node": ">=22.23.4"
   },
@@ -9,9 +11,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "check": "astro check"
   },
   "dependencies": {
-    "astro": "^7.5.2"
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/saira-semi-condensed": "^5.3.1",
+    "astro": "^7.5.2",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "0.170.0",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,195 @@
+---
+import { DEFAULT_CARD } from '../data/default-card';
+import Button from './Button.astro';
+import Field from './Field.astro';
+---
+
+<dialog class="editor" aria-labelledby="editor-title" data-editor>
+  <header>
+    <h2 id="editor-title">Personalizar</h2>
+    <Button data-editor-close>Cerrar</Button>
+  </header>
+
+  <form id="card-form" autocomplete="off">
+    <p class="note">Los cambios se ven al instante en la carta.</p>
+
+    <Field label="Nombre">
+      <input type="text" name="name" maxlength="28" value={DEFAULT_CARD.name} />
+    </Field>
+    <Field label="Línea de tipo">
+      <input type="text" name="type" maxlength="44" value={DEFAULT_CARD.type} />
+    </Field>
+    <Field label="Texto de la carta">
+      <textarea name="text" maxlength="190" rows="4">{DEFAULT_CARD.text}</textarea>
+    </Field>
+
+    <div class="pair">
+      <Field label="ATQ">
+        <input type="number" inputmode="numeric" name="atk" min="0" max="9999" value={DEFAULT_CARD.atk} />
+      </Field>
+      <Field label="DEF">
+        <input type="number" inputmode="numeric" name="def" min="0" max="9999" value={DEFAULT_CARD.def} />
+      </Field>
+      <Field label="Número">
+        <input type="text" inputmode="numeric" name="num" maxlength="2" value={DEFAULT_CARD.num} />
+      </Field>
+      <Field label="Estrellas">
+        <input type="number" inputmode="numeric" name="stars" min="1" max="12" value={DEFAULT_CARD.stars} />
+      </Field>
+    </div>
+
+    <Field label="Intensidad del holo">
+      <output slot="value" data-intensity-output>100 %</output>
+      <input type="range" name="intensity" min="0" max="1.6" step="0.05" value="1" />
+    </Field>
+
+    <div class="photo">
+      <span class="photo-label">Foto</span>
+      <div class="photo-row">
+        <Button data-photo-pick>Elegir foto</Button>
+        <span class="photo-name" data-photo-name>Foto original</span>
+      </div>
+      <input type="file" accept="image/*" hidden data-photo-input />
+    </div>
+  </form>
+
+  <footer>
+    <Button type="reset" form="card-form">Restablecer</Button>
+    <Button variant="primary" data-editor-close>Listo</Button>
+  </footer>
+</dialog>
+
+<style>
+  .editor {
+    position: fixed;
+    inset: 12px auto 12px 12px;
+    flex-direction: column;
+    width: min(400px, calc(100% - 24px));
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 20px 60px rgba(10, 10, 30, 0.25);
+    opacity: 0;
+    transform: translateX(calc(-100% - 24px));
+    transition:
+      transform 280ms var(--ease-out),
+      opacity 200ms,
+      display 280ms allow-discrete,
+      overlay 280ms allow-discrete;
+  }
+
+  .editor[open] {
+    display: flex;
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .editor[open] {
+      opacity: 0;
+      transform: translateX(calc(-100% - 24px));
+    }
+  }
+
+  .editor::backdrop {
+    background: transparent;
+  }
+
+  header,
+  footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  header {
+    justify-content: space-between;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+  }
+
+  footer :global(.btn) {
+    flex: 1;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  form {
+    flex: 1;
+    padding: 0 20px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .note {
+    margin: 0 0 4px;
+    color: var(--mut);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+
+  .photo {
+    margin-top: 14px;
+  }
+
+  .photo-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .photo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .photo-name {
+    overflow: hidden;
+    color: var(--mut);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 720px) {
+    .editor {
+      inset: auto 8px 8px;
+      width: auto;
+      max-height: 50svh;
+      transform: translateY(calc(100% + 16px));
+    }
+
+    @starting-style {
+      .editor[open] {
+        transform: translateY(calc(100% + 16px));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .editor,
+    .editor[open] {
+      transform: none;
+      transition: opacity 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+  }
+</style>
