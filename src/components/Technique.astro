@@ -27,103 +27,26 @@ const steps = [
 ];
 ---
 
-<section class="technique" aria-labelledby="technique-title">
-  <div class="wrap layout">
-    <header>
-      <p class="eyebrow">Técnica</p>
-      <h2 id="technique-title">Cómo brilla</h2>
-      <p class="lead">
+<section class="pt-[72px] pb-24 max-[860px]:pt-[52px] max-[860px]:pb-[72px]" aria-labelledby="technique-title">
+  <div class="wrap grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-16 max-[860px]:grid-cols-[minmax(0,1fr)] max-[860px]:gap-8">
+    <header class="sticky top-8 max-[860px]:static">
+      <p class="mb-2.5 text-[15px] font-semibold text-mut">Técnica</p>
+      <h2 id="technique-title" class="text-[clamp(32px,5vw,46px)] leading-[1.05] font-bold tracking-[-0.025em] text-balance">Cómo brilla</h2>
+      <p class="lead mt-3.5">
         Un solo shader GLSL de Three.js, sin librerías de efectos. Usa física de difracción en vez de degradés, una
         máscara de foil por capa y lámparas con tamaño. Para correr en celulares limita el pixel ratio a 2 y deja de
         renderizar cuando la carta sale de pantalla.
       </p>
     </header>
-    <ol class="steps">
+    <ol class="m-0 list-none border-t border-line p-0 [counter-reset:step]">
       {
         steps.map(({ title, text }) => (
-          <li>
-            <h3>{title}</h3>
-            <p>{text}</p>
+          <li class="grid grid-cols-[3ch_minmax(0,1fr)] gap-x-5 border-b border-line py-6 [counter-increment:step] before:row-span-2 before:text-[15px] before:leading-[1.9] before:font-bold before:text-accent before:tabular-nums before:content-[counter(step,decimal-leading-zero)]">
+            <h3 class="col-start-2 text-xl leading-[1.05] font-bold tracking-[-0.01em] text-balance">{title}</h3>
+            <p class="col-start-2 mt-1.5 text-mut">{text}</p>
           </li>
         ))
       }
     </ol>
   </div>
 </section>
-
-<style>
-  .technique {
-    padding: 72px 0 96px;
-  }
-
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 64px;
-    align-items: start;
-  }
-
-  header {
-    position: sticky;
-    top: 32px;
-  }
-
-  .lead {
-    margin: 14px 0 0;
-  }
-
-  .steps {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-    border-top: 1px solid var(--line);
-  }
-
-  li {
-    display: grid;
-    grid-template-columns: 3ch minmax(0, 1fr);
-    column-gap: 20px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--line);
-    counter-increment: step;
-  }
-
-  li::before {
-    content: counter(step, decimal-leading-zero);
-    grid-row: 1 / span 2;
-    color: var(--accent);
-    font-size: 15px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.9;
-  }
-
-  h3 {
-    grid-column: 2;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  li p {
-    grid-column: 2;
-    margin: 6px 0 0;
-    color: var(--mut);
-  }
-
-  @media (max-width: 860px) {
-    .technique {
-      padding: 52px 0 72px;
-    }
-
-    .layout {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-    }
-
-    header {
-      position: static;
-    }
-  }
-</style>

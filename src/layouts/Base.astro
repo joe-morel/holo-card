@@ -61,7 +61,7 @@ const shareImage = Astro.site ? new URL(`${base}/og.jpg`, Astro.site).href : und
       })();
     </script>
   </head>
-  <body>
+  <body class="m-0 overflow-x-clip bg-bg font-sans text-base leading-[1.6] text-ink antialiased">
     <slot />
   </body>
 </html>

@@ -1,124 +1,98 @@
-:root {
-  color-scheme: light;
-  --bg: #f7f8fb;
-  --ink: #15151c;
-  --mut: #5c5c6e;
-  --card: #ffffff;
-  --line: rgba(20, 20, 40, 0.1);
-  --accent: #7c5cf0;
-  --shadow: 0 1px 2px rgba(20, 20, 40, 0.06), 0 8px 24px rgba(20, 20, 40, 0.06);
-  --grain: 0.05;
-  --radius: 18px;
+@import 'tailwindcss';
+
+/* Dark mode follows the data-theme attribute that Base.astro sets before first paint. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --shadow-soft: var(--shadow);
+}
+
+@theme {
+  /* Keep the 1.6 line height of the body instead of Tailwind's per-size defaults. */
+  --text-sm--line-height: 1.6;
+  --text-base--line-height: 1.6;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --z-fixed: 10;
-  --z-card-mode: 50;
-  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --animate-card-mode-in: card-mode-in 180ms var(--ease-out);
+
+  @keyframes card-mode-in {
+    from {
+      opacity: 0;
+    }
+  }
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #121217;
-  --ink: #ececf3;
-  --mut: #a3a3b5;
-  --card: #1a1a21;
-  --line: rgba(255, 255, 255, 0.09);
-  --accent: #b69cff;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
-  --grain: 0.07;
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #f7f8fb;
+    --ink: #15151c;
+    --mut: #5c5c6e;
+    --card: #ffffff;
+    --line: rgba(20, 20, 40, 0.1);
+    --accent: #7c5cf0;
+    --shadow: 0 1px 2px rgba(20, 20, 40, 0.06), 0 8px 24px rgba(20, 20, 40, 0.06);
+    --grain: 0.05;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #121217;
+    --ink: #ececf3;
+    --mut: #a3a3b5;
+    --card: #1a1a21;
+    --line: rgba(255, 255, 255, 0.09);
+    --accent: #b69cff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+    --grain: 0.07;
+  }
+
+  * {
+    min-width: 0;
+  }
+
+  html[data-card-mode] {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--grain);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
 }
 
-* {
-  box-sizing: border-box;
-  min-width: 0;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-}
-
-html[data-card-mode] {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.6 var(--font);
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--grain);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-a {
-  color: inherit;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-  touch-action: manipulation;
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 10px;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-h2 {
-  font-size: clamp(32px, 5vw, 46px);
-  font-weight: 700;
-}
-
-.wrap {
+@utility wrap {
   width: min(1200px, 100% - 40px);
   margin-inline: auto;
 }
 
-.lead {
+@utility lead {
+  max-width: 60ch;
   color: var(--mut);
   font-size: clamp(16px, 2.1vw, 19px);
-  max-width: 60ch;
-}
-
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--mut);
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
 }

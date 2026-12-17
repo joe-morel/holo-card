@@ -10,17 +10,17 @@ Este repo existe para mostrar una sola cosa: el módulo [`holo-card`](src/holo-c
 
 ## Inicio rápido
 
-Requiere Node 22.23.4 o superior.
+Requiere Node 22.23.4 o superior y [pnpm](https://pnpm.io) 11.
 
 ```bash
-npm install
-npm run dev       # http://localhost:4321
-npm run build     # sitio estático en dist/
-npm run preview   # sirve dist/
-npm run check     # revisa tipos de los .ts y .astro
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # sitio estático en dist/
+pnpm preview   # sirve dist/
+pnpm check     # revisa tipos de los .ts y .astro
 ```
 
-El resultado es un sitio estático. Sirve cualquier hosting estático (Vercel, Netlify, Cloudflare Pages, GitHub Pages). La demo corre en Vercel. Si lo publicas en otro lado, cambia `site` en [astro.config.mjs](astro.config.mjs) por tu URL pública, y define también `base` cuando el sitio vive bajo una ruta, como en GitHub Pages.
+El resultado es un sitio estático. Sirve cualquier hosting estático (Vercel, Netlify, Cloudflare Pages, GitHub Pages). La demo corre en Vercel. Si lo publicas en otro lado, cambia `site` en [astro.config.ts](astro.config.ts) por tu URL pública, y define también `base` cuando el sitio vive bajo una ruta, como en GitHub Pages.
 
 La imagen para vistas previas de enlaces es [public/og.jpg](public/og.jpg), de 1200 × 630. Sus etiquetas `og:image` se construyen a partir de `site`, porque necesitan una URL absoluta.
 
