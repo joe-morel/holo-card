@@ -22,6 +22,8 @@ npm run check     # type-check .ts and .astro files
 
 The output is a static site. Any static host works (GitHub Pages, Netlify, Vercel, Cloudflare Pages). On GitHub Pages, set `site` and `base` in [astro.config.mjs](astro.config.mjs).
 
+The share image for link previews is [public/og.jpg](public/og.jpg), 1200 × 630. Its `og:image` tags are only emitted once `site` is set, because they need an absolute URL.
+
 ## Use the component
 
 `src/holo-card/` is plain TypeScript with one dependency, `three`. Copy the folder into any Vite-based project. It imports its shaders with `?raw`, so the bundler must support that.
@@ -130,6 +132,7 @@ GLOSSARY.md           vocabulary used in the code and docs
 
 ## Credits
 
+- Sebastián Tapia, for the photo and the reason this card exists. Greetings from Chile 🇨🇱
 - [holo.spot](https://github.com/dmitrykurash/holospot) by Dmitry Kurash (MIT), which makes the case for deriving foil color from groove physics.
 - Jos Stam, "Diffraction Shaders" (SIGGRAPH 1999) and the GPU Gems chapter "Simulating Diffraction".
 - Wyman, Sloan and Shirley, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions" (2013).
