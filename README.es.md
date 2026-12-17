@@ -22,6 +22,8 @@ npm run check     # revisa tipos de los .ts y .astro
 
 El resultado es un sitio estático. Sirve cualquier hosting estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages). En GitHub Pages, define `site` y `base` en [astro.config.mjs](astro.config.mjs).
 
+La imagen para vistas previas de enlaces es [public/og.jpg](public/og.jpg), de 1200 × 630. Sus etiquetas `og:image` solo se emiten cuando `site` está definido, porque necesitan una URL absoluta.
+
 ## Usar el componente
 
 `src/holo-card/` es TypeScript plano con una sola dependencia, `three`. Copia la carpeta a cualquier proyecto con Vite. Importa sus shaders con `?raw`, así que el bundler debe soportarlo.
@@ -130,6 +132,7 @@ GLOSSARY.md           vocabulario usado en el código y los docs
 
 ## Créditos
 
+- Sebastián Tapia, por la foto y por ser la razón de esta carta. Saludos desde Chile 🇨🇱
 - [holo.spot](https://github.com/dmitrykurash/holospot) de Dmitry Kurash (MIT), que defiende derivar el color del foil de la física de los surcos.
 - Jos Stam, "Diffraction Shaders" (SIGGRAPH 1999) y el capítulo "Simulating Diffraction" de GPU Gems.
 - Wyman, Sloan y Shirley, "Simple Analytic Approximations to the CIE XYZ Color Matching Functions" (2013).
