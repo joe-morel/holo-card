@@ -2,7 +2,7 @@
 
 Carta coleccionable holográfica en 3D para la web. Arrástrala, inclínala, voltéala y edítala. En el celular, el modo carta muestra solo la carta a pantalla completa y la inclina al mover el equipo. El arcoíris del foil se calcula por píxel en un shader GLSL que modela una red de difracción. No es un degradé.
 
-[Read in English](README.md)
+[Demo en vivo](https://holo-card-vert.vercel.app) · [Read in English](README.md)
 
 ![La carta inclinándose bajo una lámpara en movimiento](docs/preview.webp)
 
@@ -20,9 +20,9 @@ npm run preview   # sirve dist/
 npm run check     # revisa tipos de los .ts y .astro
 ```
 
-El resultado es un sitio estático. Sirve cualquier hosting estático (GitHub Pages, Netlify, Vercel, Cloudflare Pages). En GitHub Pages, define `site` y `base` en [astro.config.mjs](astro.config.mjs).
+El resultado es un sitio estático. Sirve cualquier hosting estático (Vercel, Netlify, Cloudflare Pages, GitHub Pages). La demo corre en Vercel. Si lo publicas en otro lado, cambia `site` en [astro.config.mjs](astro.config.mjs) por tu URL pública, y define también `base` cuando el sitio vive bajo una ruta, como en GitHub Pages.
 
-La imagen para vistas previas de enlaces es [public/og.jpg](public/og.jpg), de 1200 × 630. Sus etiquetas `og:image` solo se emiten cuando `site` está definido, porque necesitan una URL absoluta.
+La imagen para vistas previas de enlaces es [public/og.jpg](public/og.jpg), de 1200 × 630. Sus etiquetas `og:image` se construyen a partir de `site`, porque necesitan una URL absoluta.
 
 ## Usar el componente
 

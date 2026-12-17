@@ -2,7 +2,7 @@
 
 A 3D holographic trading card for the web. Drag it, tilt it, flip it, edit it. On a phone, card mode shows only the card full screen and tilts it as you move the device. The rainbow on the foil is computed per pixel in a GLSL shader that models a diffraction grating. It is not a gradient.
 
-[Leer en español](README.es.md)
+[Live demo](https://holo-card-vert.vercel.app) · [Leer en español](README.es.md)
 
 ![The card tilting under a moving lamp](docs/preview.webp)
 
@@ -20,9 +20,9 @@ npm run preview   # serve dist/
 npm run check     # type-check .ts and .astro files
 ```
 
-The output is a static site. Any static host works (GitHub Pages, Netlify, Vercel, Cloudflare Pages). On GitHub Pages, set `site` and `base` in [astro.config.mjs](astro.config.mjs).
+The output is a static site. Any static host works (Vercel, Netlify, Cloudflare Pages, GitHub Pages). The demo runs on Vercel. If you host it elsewhere, change `site` in [astro.config.mjs](astro.config.mjs) to your public URL, and also set `base` when the site lives under a path, as on GitHub Pages.
 
-The share image for link previews is [public/og.jpg](public/og.jpg), 1200 × 630. Its `og:image` tags are only emitted once `site` is set, because they need an absolute URL.
+The share image for link previews is [public/og.jpg](public/og.jpg), 1200 × 630. Its `og:image` tags are built from `site`, because they need an absolute URL.
 
 ## Use the component
 
